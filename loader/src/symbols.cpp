@@ -47,6 +47,7 @@ const SymbolEntry kSymbols[] = {
     {"UNetDriver::StaticClass", rva::UNetDriver_StaticClass},
     {"UIpNetDriver::StaticClass", rva::IpNetDriver_StaticClass},
     {"UUWEVoiceChatWorldSubsystem::Tick", rva::UWEVoiceChatWorldSubsystem_Tick},
+    {"UWorld::Listen", rva::UWorld_Listen},
 };
 
 std::uintptr_t module_base() {

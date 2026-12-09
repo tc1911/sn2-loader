@@ -206,6 +206,7 @@ WANTED = [
     ("IpNetDriver_StaticClass", "?StaticClass@UIpNetDriver@@SAPEAVUClass@@XZ", "game"),
     ("UWEVoiceChatWorldSubsystem_Tick",
      "?Tick@UUWEVoiceChatWorldSubsystem@@UEAAXM@Z", "game"),
+    ("UWorld_Listen", "?Listen@UWorld@@QEAA_NAEAUFURL@@@Z", "game"),
 ]
 
 GROUPS = {

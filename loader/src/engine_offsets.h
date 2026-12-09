@@ -55,6 +55,7 @@ constexpr std::uintptr_t USN2Statics_GetLocalPlayer = 0x07B32C80;
 constexpr std::uintptr_t UNetDriver_StaticClass = 0x0462D4C0;
 constexpr std::uintptr_t IpNetDriver_StaticClass = 0x05947A50;
 constexpr std::uintptr_t UWEVoiceChatWorldSubsystem_Tick = 0x06832680;
+constexpr std::uintptr_t UWorld_Listen = 0x04F075E0;
 
 // --- hook prologues (first 13 bytes of the shipped functions) ---
 constexpr unsigned char kPrologue_ImGui_Render[13] = {0x41, 0x55, 0x48, 0x83, 0xEC, 0x50, 0x4C, 0x8B, 0x2D, 0x43, 0x4D, 0xBF, 0x07};
