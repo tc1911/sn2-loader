@@ -3,7 +3,12 @@
 #include <iostream>
 #include <string>
 
-int main() {
+int main(int argc, char** argv) {
+    if (argc > 1 && std::string(argv[1]) == "--read") {
+        const std::string value = sn2::readClipboardText();
+        std::cout << "clipboard: '" << value << "'\n";
+        return value.empty() ? 1 : 0;
+    }
     const std::string text = "sn2 clipboard roundtrip 123";
     if (!sn2::writeClipboardText(text)) {
         std::cerr << "writeClipboardText failed\n";

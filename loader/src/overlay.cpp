@@ -138,6 +138,9 @@ void feed(char c) {
 
 void submit() {
     std::lock_guard<std::recursive_mutex> lock(g_shell_mutex);
+    if (!shell().input().empty()) {
+        log_write(LogLevel::Debug, "", "shell: " + shell().input());
+    }
     shell().submit();
 }
 
@@ -151,8 +154,26 @@ void history_next() {
     shell().history_next();
 }
 
+bool recentlyHandled(unsigned long& last_tick) {
+    const unsigned long now = GetTickCount();
+    if (last_tick != 0 && now - last_tick < 100) {
+        return true;
+    }
+    last_tick = now;
+    return false;
+}
+
 void pasteClipboard() {
+    static unsigned long last_tick = 0;
+    if (recentlyHandled(last_tick)) {
+        return;
+    }
     const std::string text = readClipboardText();
+    log_write(LogLevel::Debug, "",
+              "paste: unicode=" +
+                  std::to_string(IsClipboardFormatAvailable(CF_UNICODETEXT) ? 1 : 0) +
+                  " ansi=" + std::to_string(IsClipboardFormatAvailable(CF_TEXT) ? 1 : 0) +
+                  " bytes=" + std::to_string(text.size()));
     if (text.empty()) {
         return;
     }
@@ -161,6 +182,10 @@ void pasteClipboard() {
 }
 
 void copyFromShell() {
+    static unsigned long last_tick = 0;
+    if (recentlyHandled(last_tick)) {
+        return;
+    }
     std::string payload;
     {
         std::lock_guard<std::recursive_mutex> lock(g_shell_mutex);
@@ -177,7 +202,10 @@ void copyFromShell() {
         }
     }
     if (!payload.empty()) {
-        writeClipboardText(payload);
+        const bool ok = writeClipboardText(payload);
+        log_write(LogLevel::Debug, "",
+                  "copy: bytes=" + std::to_string(payload.size()) +
+                      (ok ? " ok" : " failed"));
     }
 }
 
@@ -343,8 +371,10 @@ LRESULT CALLBACK overlay_wndproc(HWND hwnd, UINT msg, WPARAM wparam,
             return 0;
         }
         if (g_visible.load(std::memory_order_relaxed)) {
-            const bool ctrl = (GetKeyState(VK_CONTROL) & 0x8000) != 0;
-            const bool shift = (GetKeyState(VK_SHIFT) & 0x8000) != 0;
+            const bool ctrl = (GetKeyState(VK_CONTROL) & 0x8000) != 0 ||
+                              (GetAsyncKeyState(VK_CONTROL) & 0x8000) != 0;
+            const bool shift = (GetKeyState(VK_SHIFT) & 0x8000) != 0 ||
+                               (GetAsyncKeyState(VK_SHIFT) & 0x8000) != 0;
             if (ctrl && (wparam == 'V' || wparam == 'v')) {
                 pasteClipboard();
                 return 0;
@@ -405,6 +435,14 @@ LRESULT CALLBACK overlay_wndproc(HWND hwnd, UINT msg, WPARAM wparam,
         // The keydown already toggled the shell; its WM_CHAR must not land in
         // the input line.
         if (g_toggle_vk == VK_OEM_3 && (wc == L'`' || wc == L'~')) {
+            return 0;
+        }
+        if (wc == 0x16) {  // Ctrl+V
+            pasteClipboard();
+            return 0;
+        }
+        if (wc == 0x03) {  // Ctrl+C
+            copyFromShell();
             return 0;
         }
         if (wc == L'\b') {

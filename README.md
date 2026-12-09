@@ -104,6 +104,11 @@ python tools/package.py    # dist/SN2Loader-<ver>.zip
 - `Ctrl+C`：输入框有内容时复制输入，否则复制控制台最近 200 行。
 - `Ctrl+V` / `Shift+Insert`：粘贴剪贴板文本（只保留可打印 ASCII）。
 
+> Linux/Proton：粘贴依赖 Wine 能看到 X11 剪贴板。纯 Wayland 合成器如果没有把
+> Wayland 剪贴板桥接到 X11（例如 niri 默认不桥接），从浏览器等原生 Wayland 程序
+> 复制的内容在游戏里读不到；此时可在游戏内先 `Ctrl+C` 再从别处粘贴，或运行一个
+> X11 剪贴板桥接工具（如 `wl-clipboard-x11`）。Windows 下无此限制。
+
 | 命令 | 作用 |
 |---|---|
 | `help [命令]` | 命令列表 / 单条帮助 |

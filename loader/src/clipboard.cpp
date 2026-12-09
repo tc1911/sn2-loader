@@ -18,15 +18,23 @@ bool openClipboardRetry() {
 }  // namespace
 
 std::string readClipboardText() {
-    if (!IsClipboardFormatAvailable(CF_UNICODETEXT)) {
+    const bool has_unicode = IsClipboardFormatAvailable(CF_UNICODETEXT) != 0;
+    const bool has_ansi = IsClipboardFormatAvailable(CF_TEXT) != 0;
+    if (!has_unicode && !has_ansi) {
         return {};
     }
     if (!openClipboardRetry()) {
         return {};
     }
     std::string result;
-    HANDLE handle = GetClipboardData(CF_UNICODETEXT);
-    if (handle != nullptr) {
+    HANDLE handle = GetClipboardData(has_unicode ? CF_UNICODETEXT : CF_TEXT);
+    if (handle != nullptr && !has_unicode) {
+        const auto* ansi = static_cast<const char*>(GlobalLock(handle));
+        if (ansi != nullptr) {
+            result = ansi;
+            GlobalUnlock(handle);
+        }
+    } else if (handle != nullptr) {
         const auto* wide = static_cast<const wchar_t*>(GlobalLock(handle));
         if (wide != nullptr) {
             const int size = WideCharToMultiByte(CP_UTF8, 0, wide, -1, nullptr, 0,
