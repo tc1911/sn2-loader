@@ -93,10 +93,9 @@ extern "C" int sn2_api_register_command(const char* name, const char* help,
 
 extern "C" int sn2_api_hook_install(const char* name, void* target,
                                     void* detour, void** original) {
+    // Hooks may be installed from a plugin callback (no plugin context); they
+    // are then owned by the loader and survive plugin error cleanup.
     const std::string plugin = current_plugin();
-    if (plugin.empty()) {
-        return 3;
-    }
     std::string error;
     if (!hook_install(name, target, detour, original, &error)) {
         log_write(LogLevel::Error, plugin, "hook_install: " + error);
