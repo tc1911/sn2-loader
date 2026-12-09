@@ -221,6 +221,7 @@ WANTED = [
      "game"),
     ("FMemory_Malloc", "?Malloc@FMemory@@SAPEAX_KI@Z", "game"),
     ("FName_ctor", "??0FName@@QEAA@PEB_W@Z", "game"),
+    ("FDebug_AssertFailedV", "?AssertFailedV@FDebug@@SAXPEBD0HPEB_WPEAD@Z", "game"),
     ("StartCrafting",
      "?StartCrafting@UUWECrafterComponent@@QEAAXPEAVUUWECraftingRecipe@@V?$TScriptInterface@VIUWEItemPickup@@@@PEAVUUWECraftingComponent@@_N@Z",
      "game"),

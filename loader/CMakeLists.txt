@@ -18,6 +18,7 @@ add_library(sn2_loader SHARED
   src/loader.cpp
   src/commands.cpp
   src/config.cpp
+  src/crashlog.cpp
   src/events.cpp
   src/clipboard.cpp
   src/hook_manager.cpp

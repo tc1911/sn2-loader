@@ -57,6 +57,7 @@ const SymbolEntry kSymbols[] = {
     {"FMemory::Malloc", rva::FMemory_Malloc},
     {"FName::FName", rva::FName_ctor},
     {"UUWECrafterComponent::StartCrafting", rva::StartCrafting},
+    {"FDebug::AssertFailedV", rva::FDebug_AssertFailedV},
 };
 
 std::uintptr_t module_base() {

@@ -64,6 +64,7 @@ constexpr std::uintptr_t FSoftObjectPath_GetAssetName = 0x05742E80;
 constexpr std::uintptr_t StaticConstructObject_Internal = 0x01875CF0;
 constexpr std::uintptr_t FMemory_Malloc = 0x013F3220;
 constexpr std::uintptr_t FName_ctor = 0x015B87D0;
+constexpr std::uintptr_t FDebug_AssertFailedV = 0x01493B40;
 constexpr std::uintptr_t StartCrafting = 0x069D5E80;
 
 // --- hook prologues (first 13 bytes of the shipped functions) ---

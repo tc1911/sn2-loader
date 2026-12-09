@@ -2,6 +2,7 @@
 
 #include "commands.h"
 #include "config.h"
+#include "crashlog.h"
 #include "events.h"
 #include "hook_manager.h"
 #include "log.h"
@@ -193,6 +194,8 @@ void run_loader(void* module, void* ready_event) {
             return;
         }
 
+        crashlog_set_directory(paths.logs.c_str());
+        crashlog_install();
         if (!log_init(paths.logs)) {
             OutputDebugStringA("SN2Loader: cannot open log file\n");
             if (ready_event != nullptr) {
@@ -229,6 +232,8 @@ void run_loader(void* module, void* ready_event) {
         std::string hook_error;
         if (!hooks_init(&hook_error)) {
             log_write(LogLevel::Error, "", "hook manager: " + hook_error);
+        } else {
+            crashlog_hook_asserts();
         }
 
         commands_init(config, &plugin_names);
