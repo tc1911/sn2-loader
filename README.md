@@ -89,11 +89,14 @@ python tools/deploy.py --game-dir /path/to/Subnautica2/Subnautica2/Binaries/Win6
 把 `dwmapi.dll` 复制到游戏的 `Binaries/Win64/`，并创建 `mods/`、`logs/`、`config/`。
 Linux/Proton 下如果加载不到，加 `WINEDLLOVERRIDES="dwmapi=n,b"`。
 
-发布包：
+发布包（zip 内容直接在 `Binaries/Win64` 根下，解压即用）：
 
 ```sh
-python tools/package.py     # dist/SN2Loader/{dwmapi.dll,mods,logs,config,README.txt}
+python tools/package.py                                  # dist/SN2Loader-<ver>.zip
+python tools/package.py --plugin ../sn2-lan-plugin       # 另外生成插件包和合并包
 ```
+
+产物：`SN2Loader-0.1.0.zip`、`SN2LAN-<ver>.zip`、`SN2-0.1.0-with-SN2LAN.zip`。
 
 ## 游戏内控制台
 
