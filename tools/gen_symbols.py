@@ -207,6 +207,7 @@ WANTED = [
     ("UWEVoiceChatWorldSubsystem_Tick",
      "?Tick@UUWEVoiceChatWorldSubsystem@@UEAAXM@Z", "game"),
     ("UWorld_Listen", "?Listen@UWorld@@QEAA_NAEAUFURL@@@Z", "game"),
+    ("UWorld_InternalGetNetMode", "?InternalGetNetMode@UWorld@@AEBA?AW4ENetMode@@XZ", "game"),
 ]
 
 GROUPS = {
