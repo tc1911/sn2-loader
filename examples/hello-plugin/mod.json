@@ -1,0 +1,12 @@
+{
+  "id": "hello",
+  "name": "Hello Plugin",
+  "version": "0.1.0",
+  "abi": 1,
+  "compiler": "mingw-w64",
+  "crt": "ucrt",
+  "arch": "x64",
+  "entry": "SN2_PluginEntry",
+  "dll": "hello.dll",
+  "requires": [{"id": "base", "min_version": "0.1.0"}]
+}

@@ -1,0 +1,13 @@
+/build*/
+/dist/
+/mods/
+/logs/
+/config/
+*.o
+*.obj
+*.a
+*.lib
+*.dll
+*.exe
+__pycache__/
+*.pyc
