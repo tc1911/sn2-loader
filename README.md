@@ -92,11 +92,10 @@ Linux/Proton 下如果加载不到，加 `WINEDLLOVERRIDES="dwmapi=n,b"`。
 发布包（zip 内容直接在 `Binaries/Win64` 根下，解压即用）：
 
 ```sh
-python tools/package.py                                  # dist/SN2Loader-<ver>.zip
-python tools/package.py --plugin ../sn2-lan-plugin       # 另外生成插件包和合并包
+python tools/package.py    # dist/SN2Loader-<ver>.zip
 ```
 
-产物：`SN2Loader-0.1.0.zip`、`SN2LAN-<ver>.zip`、`SN2-0.1.0-with-SN2LAN.zip`。
+插件有自己的仓库和发布包，按插件自己的说明安装到 `mods/` 下。
 
 ## 游戏内控制台
 
