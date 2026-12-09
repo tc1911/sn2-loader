@@ -14,6 +14,9 @@ public:
     explicit Shell(Executor executor);
 
     void feed(char c);
+    // Appends pasted text: control characters and newlines are dropped, the
+    // rest is clipped to the input limit.
+    void insert(const std::string& text);
     bool submit();
 
     void print(const std::string& text);

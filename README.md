@@ -101,6 +101,9 @@ python tools/package.py    # dist/SN2Loader-<ver>.zip
 
 按 `~` 打开，`Enter` 执行，`Esc` 关闭，上下键翻历史。
 
+- `Ctrl+C`：输入框有内容时复制输入，否则复制控制台最近 200 行。
+- `Ctrl+V` / `Shift+Insert`：粘贴剪贴板文本（只保留可打印 ASCII）。
+
 | 命令 | 作用 |
 |---|---|
 | `help [命令]` | 命令列表 / 单条帮助 |

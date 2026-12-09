@@ -1,5 +1,6 @@
 #include "overlay.h"
 
+#include "clipboard.h"
 #include "commands.h"
 #include "engine_offsets.h"
 #include "hook_manager.h"
@@ -150,6 +151,36 @@ void history_next() {
     shell().history_next();
 }
 
+void pasteClipboard() {
+    const std::string text = readClipboardText();
+    if (text.empty()) {
+        return;
+    }
+    std::lock_guard<std::recursive_mutex> lock(g_shell_mutex);
+    shell().insert(text);
+}
+
+void copyFromShell() {
+    std::string payload;
+    {
+        std::lock_guard<std::recursive_mutex> lock(g_shell_mutex);
+        payload = shell().input();
+        if (payload.empty()) {
+            // Nothing typed: copy what the console shows.
+            const std::vector<std::string> lines = shell().visible(200);
+            for (std::size_t i = 0; i < lines.size(); ++i) {
+                if (i != 0) {
+                    payload += "\r\n";
+                }
+                payload += lines[i];
+            }
+        }
+    }
+    if (!payload.empty()) {
+        writeClipboardText(payload);
+    }
+}
+
 void draw() {
     void* draw_list = g_get_draw_list != nullptr ? g_get_draw_list() : nullptr;
     if (draw_list == nullptr) {
@@ -290,6 +321,13 @@ void draw() {
     g_add_text(draw_list,
                ImVec2{panel_x + padding, panel_y + panel_height - padding - line_height},
                rgba(255, 220, 120), prompt.c_str(), nullptr);
+    if (g_add_text != nullptr) {
+        g_add_text(draw_list,
+                   ImVec2{panel_x + panel_width - padding - font_size * 20.0f,
+                          panel_y + panel_height - padding - line_height},
+                   rgba(140, 140, 140),
+                   "Ctrl+C copy  Ctrl+V paste  Enter run", nullptr);
+    }
 
     if (g_first_frame) {
         g_first_frame = false;
@@ -305,6 +343,20 @@ LRESULT CALLBACK overlay_wndproc(HWND hwnd, UINT msg, WPARAM wparam,
             return 0;
         }
         if (g_visible.load(std::memory_order_relaxed)) {
+            const bool ctrl = (GetKeyState(VK_CONTROL) & 0x8000) != 0;
+            const bool shift = (GetKeyState(VK_SHIFT) & 0x8000) != 0;
+            if (ctrl && (wparam == 'V' || wparam == 'v')) {
+                pasteClipboard();
+                return 0;
+            }
+            if (ctrl && (wparam == 'C' || wparam == 'c')) {
+                copyFromShell();
+                return 0;
+            }
+            if (shift && wparam == VK_INSERT) {
+                pasteClipboard();
+                return 0;
+            }
             switch (wparam) {
                 case VK_RETURN:
                     submit();
@@ -374,38 +426,103 @@ LRESULT CALLBACK overlay_wndproc(HWND hwnd, UINT msg, WPARAM wparam,
     return DefWindowProcW(hwnd, msg, wparam, lparam);
 }
 
-void ensure_subclass() {
-    if (g_subclassed) {
-        if (g_hwnd != nullptr && IsWindow(g_hwnd)) {
-            return;
-        }
-        g_subclassed = false;
-        g_original_wndproc = nullptr;
-        g_hwnd = nullptr;
-    }
-
-    HWND hwnd = GetForegroundWindow();
-    if (hwnd == nullptr) {
+void detach_subclass() {
+    if (!g_subclassed) {
         return;
     }
+    if (g_hwnd != nullptr && IsWindow(g_hwnd) &&
+        reinterpret_cast<WNDPROC>(GetWindowLongPtrW(g_hwnd, GWLP_WNDPROC)) ==
+            &overlay_wndproc) {
+        SetWindowLongPtrW(g_hwnd, GWLP_WNDPROC,
+                          reinterpret_cast<LONG_PTR>(g_original_wndproc));
+    }
+    g_subclassed = false;
+    g_original_wndproc = nullptr;
+    g_hwnd = nullptr;
+}
+
+struct WindowSearch {
+    HWND best = nullptr;
+    long best_area = 0;
+};
+
+BOOL CALLBACK find_window_proc(HWND hwnd, LPARAM param) {
+    auto* search = reinterpret_cast<WindowSearch*>(param);
     DWORD process_id = 0;
     GetWindowThreadProcessId(hwnd, &process_id);
-    if (process_id != GetCurrentProcessId()) {
+    if (process_id != GetCurrentProcessId() || !IsWindowVisible(hwnd)) {
+        return TRUE;
+    }
+    RECT rect{};
+    if (!GetClientRect(hwnd, &rect)) {
+        return TRUE;
+    }
+    const long width = rect.right - rect.left;
+    const long height = rect.bottom - rect.top;
+    if (width < 320 || height < 240) {
+        return TRUE;
+    }
+    wchar_t class_name[128] = {0};
+    GetClassNameW(hwnd, class_name, 128);
+    const bool unreal = wcsstr(class_name, L"Unreal") != nullptr;
+    const long area = width * height;
+    if (search->best == nullptr ||
+        (unreal && search->best_area < 0) ||
+        (!unreal && search->best_area >= 0 && area > search->best_area)) {
+        search->best = hwnd;
+        search->best_area = unreal ? -area : area;
+    }
+    return TRUE;
+}
+
+// The engine's main window, independent of what Windows currently reports as
+// foreground. GetForegroundWindow is unreliable under Proton and during
+// fullscreen transitions, and picking the wrong window means keys never reach
+// the console.
+HWND gameWindow() {
+    WindowSearch search;
+    EnumWindows(&find_window_proc, reinterpret_cast<LPARAM>(&search));
+    return search.best;
+}
+
+void ensure_subclass() {
+    HWND target = gameWindow();
+    if (target == nullptr) {
         return;
     }
 
-    g_hwnd = hwnd;
+    // The engine can swap or re-create its window (fullscreen transitions,
+    // level loads) and may install its own WndProc again. Re-attach whenever
+    // the window we hooked is gone or no longer ours.
+    if (g_subclassed && g_hwnd == target &&
+        reinterpret_cast<WNDPROC>(GetWindowLongPtrW(target, GWLP_WNDPROC)) ==
+            &overlay_wndproc) {
+        return;
+    }
+    detach_subclass();
+
+    g_hwnd = target;
     SetLastError(0);
     const LONG_PTR previous = SetWindowLongPtrW(
-        hwnd, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(&overlay_wndproc));
+        target, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(&overlay_wndproc));
     if (previous == 0 && GetLastError() != 0) {
         log_write(LogLevel::Warn, "", "overlay: cannot subclass game window");
+        g_hwnd = nullptr;
         return;
     }
 
     g_original_wndproc = reinterpret_cast<WNDPROC>(previous);
     g_subclassed = true;
-    log_write(LogLevel::Info, "", "overlay: console input attached");
+    wchar_t title[128] = {0};
+    GetWindowTextW(target, title, 128);
+    wchar_t class_name[128] = {0};
+    GetClassNameW(target, class_name, 128);
+    char title_utf8[256] = {0};
+    char class_utf8[256] = {0};
+    WideCharToMultiByte(CP_UTF8, 0, title, -1, title_utf8, 256, nullptr, nullptr);
+    WideCharToMultiByte(CP_UTF8, 0, class_name, -1, class_utf8, 256, nullptr, nullptr);
+    log_write(LogLevel::Info, "", std::string("overlay: console input attached to \"") +
+                                    title_utf8 + "\" [" + class_utf8 + "]");
 }
 
 void poll_toggle() {
@@ -548,17 +665,7 @@ void overlay_shutdown() {
         g_render_target = nullptr;
     }
 
-    if (g_subclassed) {
-        if (g_hwnd != nullptr && IsWindow(g_hwnd) &&
-            reinterpret_cast<WNDPROC>(GetWindowLongPtrW(g_hwnd, GWLP_WNDPROC)) ==
-                &overlay_wndproc) {
-            SetWindowLongPtrW(g_hwnd, GWLP_WNDPROC,
-                              reinterpret_cast<LONG_PTR>(g_original_wndproc));
-        }
-        g_subclassed = false;
-        g_original_wndproc = nullptr;
-        g_hwnd = nullptr;
-    }
+    detach_subclass();
 
     if (hook_removed) {
         g_original_render = nullptr;

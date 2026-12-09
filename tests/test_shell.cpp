@@ -70,6 +70,13 @@ int main() {
 
     shell.clear();
     CHECK(shell.lines().empty());
+
+    // Paste: control characters and newlines are dropped, input is capped.
+    shell.feed('a');
+    shell.insert("bc\r\ndef\t");
+    CHECK(shell.input() == "abcdef");
+    shell.insert(std::string(600, 'x'));
+    CHECK(shell.input().size() == 512);
     for (int i = 0; i < 1200; ++i) {
         shell.print(std::to_string(i) + "\n");
     }

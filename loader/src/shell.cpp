@@ -26,6 +26,18 @@ void Shell::feed(char c) {
     }
 }
 
+void Shell::insert(const std::string& text) {
+    for (const char c : text) {
+        if (c < 32 || c >= 127) {
+            continue;
+        }
+        if (input_.size() >= kMaxInput) {
+            break;
+        }
+        input_.push_back(c);
+    }
+}
+
 bool Shell::submit() {
     if (input_.empty()) {
         return false;

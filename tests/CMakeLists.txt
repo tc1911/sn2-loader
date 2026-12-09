@@ -55,6 +55,16 @@ if(WIN32)
   target_link_libraries(hook_smoke PRIVATE sn2_minhook)
   sn2_static_runtime(hook_smoke)
 
+  add_executable(clipboard_smoke clipboard_smoke.cpp
+    ${CMAKE_SOURCE_DIR}/loader/src/clipboard.cpp)
+  target_include_directories(clipboard_smoke PRIVATE
+    ${CMAKE_SOURCE_DIR}/loader/src)
+  target_compile_definitions(clipboard_smoke PRIVATE
+    WIN32_LEAN_AND_MEAN NOMINMAX)
+  target_compile_options(clipboard_smoke PRIVATE
+    -Wall -Wextra -Wno-cast-function-type)
+  sn2_static_runtime(clipboard_smoke)
+
   add_executable(symbols_smoke symbols_smoke.cpp
     ${CMAKE_SOURCE_DIR}/loader/src/symbols.cpp)
   target_include_directories(symbols_smoke PRIVATE
@@ -89,6 +99,7 @@ if(WIN32)
   sn2_add_test(loader_smoke smoke_host "${SMOKE_DIR}/sn2loader_test.dll")
   sn2_add_test(hook_smoke hook_smoke)
   sn2_add_test(symbols_smoke symbols_smoke)
+  sn2_add_test(clipboard_smoke clipboard_smoke)
 else()
   add_executable(test_json test_json.cpp
     ${CMAKE_SOURCE_DIR}/loader/src/json.cpp)
