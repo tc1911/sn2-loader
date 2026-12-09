@@ -193,6 +193,19 @@ WANTED = [
     ("GetFirstLocalPlayerController",
      "?GetFirstLocalPlayerController@UEngine@@QEAAPEAVAPlayerController@@PEBVUWorld@@@Z",
      "game"),
+    ("StaticLoadClass",
+     "?StaticLoadClass@@YAPEAVUClass@@PEAV1@PEAVUObject@@V?$TStringView@_W@@2IPEAVUPackageMap@@@Z",
+     "game"),
+    ("UEngine_SetClientTravel",
+     "?SetClientTravel@UEngine@@QEAAXPEAVUWorld@@PEB_WW4ETravelType@@@Z", "game"),
+    ("USN2LocalPlayer_GetGameLoginOptions",
+     "?GetGameLoginOptions@USN2LocalPlayer@@UEBA?AVFString@@XZ", "game"),
+    ("USN2Statics_GetLocalPlayer",
+     "?GetLocalPlayer@USN2Statics@@SAPEAVUSN2LocalPlayer@@PEAVUObject@@@Z", "game"),
+    ("UNetDriver_StaticClass", "?StaticClass@UNetDriver@@SAPEAVUClass@@XZ", "game"),
+    ("IpNetDriver_StaticClass", "?StaticClass@UIpNetDriver@@SAPEAVUClass@@XZ", "game"),
+    ("UWEVoiceChatWorldSubsystem_Tick",
+     "?Tick@UUWEVoiceChatWorldSubsystem@@UEAAXM@Z", "game"),
 ]
 
 GROUPS = {

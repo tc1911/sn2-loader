@@ -48,6 +48,13 @@ constexpr std::uintptr_t Actor_GetActorForwardVector = 0x066FD840;
 constexpr std::uintptr_t Pawn_GetPawnViewLocation = 0x04A69CF0;
 constexpr std::uintptr_t PlayerController_GetLocalPlayer = 0x04B52890;
 constexpr std::uintptr_t GetFirstLocalPlayerController = 0x04FC6970;
+constexpr std::uintptr_t StaticLoadClass = 0x01878790;
+constexpr std::uintptr_t UEngine_SetClientTravel = 0x04FEE230;
+constexpr std::uintptr_t USN2LocalPlayer_GetGameLoginOptions = 0x07A57F50;
+constexpr std::uintptr_t USN2Statics_GetLocalPlayer = 0x07B32C80;
+constexpr std::uintptr_t UNetDriver_StaticClass = 0x0462D4C0;
+constexpr std::uintptr_t IpNetDriver_StaticClass = 0x05947A50;
+constexpr std::uintptr_t UWEVoiceChatWorldSubsystem_Tick = 0x06832680;
 
 // --- hook prologues (first 13 bytes of the shipped functions) ---
 constexpr unsigned char kPrologue_ImGui_Render[13] = {0x41, 0x55, 0x48, 0x83, 0xEC, 0x50, 0x4C, 0x8B, 0x2D, 0x43, 0x4D, 0xBF, 0x07};

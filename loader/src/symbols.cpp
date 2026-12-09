@@ -40,6 +40,13 @@ const SymbolEntry kSymbols[] = {
     {"APawn::GetPawnViewLocation", rva::Pawn_GetPawnViewLocation},
     {"APlayerController::GetLocalPlayer", rva::PlayerController_GetLocalPlayer},
     {"GetFirstLocalPlayerController", rva::GetFirstLocalPlayerController},
+    {"StaticLoadClass", rva::StaticLoadClass},
+    {"UEngine::SetClientTravel", rva::UEngine_SetClientTravel},
+    {"USN2LocalPlayer::GetGameLoginOptions", rva::USN2LocalPlayer_GetGameLoginOptions},
+    {"USN2Statics::GetLocalPlayer", rva::USN2Statics_GetLocalPlayer},
+    {"UNetDriver::StaticClass", rva::UNetDriver_StaticClass},
+    {"UIpNetDriver::StaticClass", rva::IpNetDriver_StaticClass},
+    {"UUWEVoiceChatWorldSubsystem::Tick", rva::UWEVoiceChatWorldSubsystem_Tick},
 };
 
 std::uintptr_t module_base() {
