@@ -1,5 +1,6 @@
 #include "plugin_loader.h"
 
+#include "events.h"
 #include "hook_manager.h"
 #include "loader.h"
 #include "log.h"
@@ -389,6 +390,7 @@ std::vector<LoadedPlugin> load_plugins(const std::filesystem::path& mods_dir,
             log_write(LogLevel::Error, candidate.manifest.id,
                       "entry returned " + std::to_string(result));
             remove_commands_for_plugin(candidate.manifest.id);
+            events::remove_plugin(candidate.manifest.id);
             const std::size_t draw_count =
                 overlay_remove_draw_plugin(candidate.manifest.id);
             std::string hook_error;

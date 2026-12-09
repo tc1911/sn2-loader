@@ -49,6 +49,9 @@ const SymbolEntry kSymbols[] = {
     {"UUWEVoiceChatWorldSubsystem::Tick", rva::UWEVoiceChatWorldSubsystem_Tick},
     {"UWorld::Listen", rva::UWorld_Listen},
     {"UWorld::InternalGetNetMode", rva::UWorld_InternalGetNetMode},
+    {"USN2AssetRegistry::GetAllCraftingRecipes", rva::USN2AssetRegistry_GetAllCraftingRecipes},
+    {"UObject::GetPathName", rva::UObjectBaseUtility_GetPathName},
+    {"FMemory::Free", rva::FMemory_Free},
 };
 
 std::uintptr_t module_base() {

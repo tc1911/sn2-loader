@@ -208,6 +208,12 @@ WANTED = [
      "?Tick@UUWEVoiceChatWorldSubsystem@@UEAAXM@Z", "game"),
     ("UWorld_Listen", "?Listen@UWorld@@QEAA_NAEAUFURL@@@Z", "game"),
     ("UWorld_InternalGetNetMode", "?InternalGetNetMode@UWorld@@AEBA?AW4ENetMode@@XZ", "game"),
+    ("USN2AssetRegistry_GetAllCraftingRecipes",
+     "?GetAllCraftingRecipes@USN2AssetRegistry@@SA?AV?$TArray@PEAVUUWECraftingRecipe@@V?$TSizedDefaultAllocator@$0CA@@@@@XZ",
+     "game"),
+    ("UObjectBaseUtility_GetPathName",
+     "?GetPathName@UObjectBaseUtility@@QEBA?AVFString@@PEBVUObject@@@Z", "game"),
+    ("FMemory_Free", "?Free@FMemory@@SAXPEAX@Z", "game"),
 ]
 
 GROUPS = {

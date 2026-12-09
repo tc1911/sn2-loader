@@ -2,6 +2,7 @@
 
 #include "commands.h"
 #include "config.h"
+#include "events.h"
 #include "hook_manager.h"
 #include "log.h"
 #include "overlay.h"
@@ -151,6 +152,20 @@ extern "C" void* sn2_api_resolve_symbol(const char* name) {
     return resolve_symbol(name);
 }
 
+extern "C" int sn2_api_register_world_tick(Sn2WorldTickFn fn, void* user) {
+    const std::string plugin = current_plugin();
+    if (plugin.empty()) {
+        return 3;
+    }
+    std::string error;
+    if (!events::register_world_tick(plugin, fn, user, &error)) {
+        log_write(LogLevel::Error, plugin, "register_world_tick: " + error);
+        return 1;
+    }
+    log_write(LogLevel::Info, plugin, "registered world tick callback");
+    return 0;
+}
+
 Sn2Api g_api = {
     sizeof(Sn2Api),
     SN2_ABI_VERSION,
@@ -162,6 +177,7 @@ Sn2Api g_api = {
     &sn2_api_print,
     &sn2_api_register_draw,
     &sn2_api_resolve_symbol,
+    &sn2_api_register_world_tick,
 };
 
 void run_loader(void* module, void* ready_event) {
