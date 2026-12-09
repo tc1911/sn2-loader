@@ -214,6 +214,8 @@ WANTED = [
     ("UObjectBaseUtility_GetPathName",
      "?GetPathName@UObjectBaseUtility@@QEBA?AVFString@@PEBVUObject@@@Z", "game"),
     ("FMemory_Free", "?Free@FMemory@@SAXPEAX@Z", "game"),
+    ("FSoftObjectPath_GetAssetName",
+     "?GetAssetName@FSoftObjectPath@@QEBA?AVFString@@XZ", "game"),
 ]
 
 GROUPS = {

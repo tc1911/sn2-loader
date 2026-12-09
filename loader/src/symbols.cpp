@@ -52,6 +52,7 @@ const SymbolEntry kSymbols[] = {
     {"USN2AssetRegistry::GetAllCraftingRecipes", rva::USN2AssetRegistry_GetAllCraftingRecipes},
     {"UObject::GetPathName", rva::UObjectBaseUtility_GetPathName},
     {"FMemory::Free", rva::FMemory_Free},
+    {"FSoftObjectPath::GetAssetName", rva::FSoftObjectPath_GetAssetName},
 };
 
 std::uintptr_t module_base() {
