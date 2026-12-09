@@ -64,6 +64,7 @@ constexpr std::uintptr_t FSoftObjectPath_GetAssetName = 0x05742E80;
 constexpr std::uintptr_t StaticConstructObject_Internal = 0x01875CF0;
 constexpr std::uintptr_t FMemory_Malloc = 0x013F3220;
 constexpr std::uintptr_t FName_ctor = 0x015B87D0;
+constexpr std::uintptr_t StartCrafting = 0x069D5E80;
 
 // --- hook prologues (first 13 bytes of the shipped functions) ---
 constexpr unsigned char kPrologue_ImGui_Render[13] = {0x41, 0x55, 0x48, 0x83, 0xEC, 0x50, 0x4C, 0x8B, 0x2D, 0x43, 0x4D, 0xBF, 0x07};

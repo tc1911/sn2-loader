@@ -221,6 +221,9 @@ WANTED = [
      "game"),
     ("FMemory_Malloc", "?Malloc@FMemory@@SAPEAX_KI@Z", "game"),
     ("FName_ctor", "??0FName@@QEAA@PEB_W@Z", "game"),
+    ("StartCrafting",
+     "?StartCrafting@UUWECrafterComponent@@QEAAXPEAVUUWECraftingRecipe@@V?$TScriptInterface@VIUWEItemPickup@@@@PEAVUUWECraftingComponent@@_N@Z",
+     "game"),
 ]
 
 GROUPS = {

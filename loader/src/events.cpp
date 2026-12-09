@@ -26,9 +26,14 @@ void* g_original = nullptr;
 using WorldTickFn = void (*)(void* world, int32_t tickType, float deltaSeconds);
 
 void dispatch(void* world, int32_t tick_type, float delta_seconds) {
-    static std::atomic<int> first_calls{0};
-    if (first_calls.fetch_add(1, std::memory_order_relaxed) == 0) {
+    static std::atomic<long> calls{0};
+    const long n = calls.fetch_add(1, std::memory_order_relaxed) + 1;
+    if (n == 1) {
         log_write(LogLevel::Info, "", "world tick dispatch is live");
+    }
+    if (n % 600 == 0) {
+        log_write(LogLevel::Debug, "",
+                  "world tick dispatch #" + std::to_string(n));
     }
     if (g_original != nullptr) {
         reinterpret_cast<WorldTickFn>(g_original)(world, tick_type, delta_seconds);
