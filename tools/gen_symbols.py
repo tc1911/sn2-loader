@@ -216,6 +216,11 @@ WANTED = [
     ("FMemory_Free", "?Free@FMemory@@SAXPEAX@Z", "game"),
     ("FSoftObjectPath_GetAssetName",
      "?GetAssetName@FSoftObjectPath@@QEBA?AVFString@@XZ", "game"),
+    ("StaticConstructObject_Internal",
+     "?StaticConstructObject_Internal@@YAPEAVUObject@@AEBUFStaticConstructObjectParameters@@@Z",
+     "game"),
+    ("FMemory_Malloc", "?Malloc@FMemory@@SAPEAX_KI@Z", "game"),
+    ("FName_ctor", "??0FName@@QEAA@PEB_W@Z", "game"),
 ]
 
 GROUPS = {

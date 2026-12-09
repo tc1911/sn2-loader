@@ -53,6 +53,9 @@ const SymbolEntry kSymbols[] = {
     {"UObject::GetPathName", rva::UObjectBaseUtility_GetPathName},
     {"FMemory::Free", rva::FMemory_Free},
     {"FSoftObjectPath::GetAssetName", rva::FSoftObjectPath_GetAssetName},
+    {"StaticConstructObject_Internal", rva::StaticConstructObject_Internal},
+    {"FMemory::Malloc", rva::FMemory_Malloc},
+    {"FName::FName", rva::FName_ctor},
 };
 
 std::uintptr_t module_base() {
