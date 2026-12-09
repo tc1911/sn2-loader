@@ -155,6 +155,8 @@ set_target_properties(my_mod PROPERTIES OUTPUT_NAME "my-mod")
 
 - `examples/base-plugin`：最小插件 + 命令。
 - `examples/hello-plugin`：声明 `requires: base`，演示依赖排序与绘制回调注册。
+- [`tc1911/sn2-lan-plugin`](https://github.com/tc1911/sn2-lan-plugin)：真实插件，
+  把 SN2LAN 联机 mod 从独立代理 DLL 迁移到框架上。
 
 ## 配置
 
