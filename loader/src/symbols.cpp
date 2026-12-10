@@ -59,6 +59,11 @@ const SymbolEntry kSymbols[] = {
     {"FText::FromString", rva::FText_FromString},
     {"UUWECrafterComponent::StartCrafting", rva::StartCrafting},
     {"FDebug::AssertFailedV", rva::FDebug_AssertFailedV},
+    // ?Initialize@USN2RecipesListViewModel@@QEAAXPEAVUObject@@@Z (0.2.0.2)
+    {"USN2RecipesListViewModel::Initialize", 0x07B39F20},
+    {"USN2RecipesListViewModel::InitializeFiltered", 0x07B3A850},
+    {"UUWECraftingStatics::IsRecipeUnlockedForPlayer", 0x069D37B0},
+    {"USN2RecipesListViewModel::InitializeWithOverrideInventories", 0x07B3AC60},
 };
 
 std::uintptr_t module_base() {
