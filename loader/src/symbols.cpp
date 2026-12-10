@@ -56,6 +56,7 @@ const SymbolEntry kSymbols[] = {
     {"StaticConstructObject_Internal", rva::StaticConstructObject_Internal},
     {"FMemory::Malloc", rva::FMemory_Malloc},
     {"FName::FName", rva::FName_ctor},
+    {"FText::FromString", rva::FText_FromString},
     {"UUWECrafterComponent::StartCrafting", rva::StartCrafting},
     {"FDebug::AssertFailedV", rva::FDebug_AssertFailedV},
 };
