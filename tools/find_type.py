@@ -7,7 +7,8 @@ so the right name can then be fed back to pdb_layout.py.
 """
 import sys
 
-from pdb_layout import Msf, class_records, pdb_path
+from pdb_layout import Msf, iter_type_records, pdb_path
+from type_at import AGGREGATES, aggregate_name
 
 
 def main():
@@ -17,7 +18,12 @@ def main():
     needles = [n.lower() for n in sys.argv[1:]]
     msf = Msf(pdb_path())
     tpi = msf.read_stream(2)
-    for index, name, size, field, derived in class_records(tpi):
+    for index, kind, payload, _body, _pos in iter_type_records(tpi):
+        if kind not in AGGREGATES:
+            continue
+        field, size, name = aggregate_name(kind, payload)
+        if not name:
+            continue
         low = name.lower()
         if any(n in low for n in needles):
             print("%-58s size=%-6s type=0x%X fieldlist=0x%X"

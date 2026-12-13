@@ -213,12 +213,14 @@ python tools/type_at.py 0x1AE650        # 成员是 TArray/指针：把 type ind
 
 ```
 $ python tools/type_at.py 0x1AE650
-LF_ARRAY elem=48
-  bool (primitive 0x30)
+LF_ARRAY elem=48 size=5
+  T_BOOL08 (primitive 0x30)
 ```
 
 即 `bool[5]`，按 `+i*1` 逐字节取，不是 32 位掩码。`0x30` 是 `CVINFO.h` 的
 `T_BOOL08`，不是 TPI 记录 —— 下标小于 `0x1000` 的一律按原始类型处理。
+名字是 `T_BOOL08` 而不是 `bool`：小于 `0x1000` 的码只说明位宽，不区分
+`bool`/有符号/无符号。
 
 前向声明会自动跟到定义（成员 type index 常指向前向声明）：
 
