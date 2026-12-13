@@ -196,6 +196,38 @@ python tools/gen_symbols.py --verify  # 不写文件，校验头文件与当前�
 python tools/import_audit.py
 ```
 
+## 从 PDB 反查结构
+
+`pdb_layout.py` 只按精确名字打印成员偏移；另外两个工具补上它答不了的问题：
+
+```sh
+python tools/find_type.py TextHistory   # 名字记不准：按子串搜全部 class/struct/union
+python tools/type_at.py 0x1AE650        # 成员是 TArray/指针：把 type index 展开成名字
+```
+
+`type_at.py` 会展开一层 `LF_ARRAY` / `LF_POINTER` / `LF_MODIFIER`，
+所以 `pdb_layout.py` 打印出的 `type 0x...` 能直接喂进去。两者都是纯读，
+和 `pdb_layout.py` 共用同一个 PDB 定位逻辑。
+
+实测 `ImGuiIO::MouseDown`（`pdb_layout.py` 报 `+0xE0 type 0x1AE650`）：
+
+```
+$ python tools/type_at.py 0x1AE650
+LF_ARRAY elem=48
+  bool (primitive 0x30)
+```
+
+即 `bool[5]`，按 `+i*1` 逐字节取，不是 32 位掩码。`0x30` 是 `CVINFO.h` 的
+`T_BOOL08`，不是 TPI 记录 —— 下标小于 `0x1000` 的一律按原始类型处理。
+
+前向声明会自动跟到定义（成员 type index 常指向前向声明）：
+
+```
+$ python tools/type_at.py 0x684568
+LF_STRUCTURE 'ImVec2' size=0 (forward decl -> resolving definition)
+  LF_STRUCTURE 'ImVec2' size=8
+```
+
 ## 仓库结构
 
 ```
@@ -204,6 +236,7 @@ sdk/             C ABI 头文件与插件 CMake 辅助
 examples/        base-plugin、hello-plugin
 tests/           单元测试与 Wine smoke test
 tools/           gamepaths / gen_symbols / import_audit / deploy / package
+                 / pdb_layout / find_type / type_at
 docs/            architecture、plugin-sdk
 cmake/           MinGW UCRT 交叉编译工具链
 ```
